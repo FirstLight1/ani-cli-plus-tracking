@@ -1,3 +1,9 @@
+# ani-cli with AniList tracking
+
+This fork of [ani-cli](https://github.com/pystardust/ani-cli) adds a Python companion for mpv playback. The companion reads progress through mpv's local IPC socket and updates AniList when playback reaches 80%. [Set up the tracker](#ani-tracker) before using the mpv integration.
+
+The packaged upstream versions below may omit this fork's changes. Use this checkout's `ani-cli` script with the companion installed. The [tracker source](updateAnilist.py) and [entry point](setup.py) are specific to this workflow.
+
 <p align=center>
 <br>
 <a href="http://makeapullrequest.com"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg"></a>
@@ -525,21 +531,16 @@ Ani-skip uses the external lua script function of mpv and as such â€“ for now â€
 
 ### Ani-Tracker
 
-Automaticly updates your Anilist database. Before using you need to get your Anilist API key
+Use Python 3.8+, pipx and mpv on a system supporting Unix sockets. From this checkout run
 
-## Installation
-# Install pipx
-sudo apt install pipx
-pipx ensurepath
-source ~/.bashrc
-
-Then run: 
+```sh
 pipx install .
 ani-tracker
-ani-tracker get-token
+```
 
-Edit with valid information:
-~/.config/ani-cli-tracker/.env
+On first launch the command creates `ani-cli-tracker/.env` under your XDG config directory (normally `~/.config`). Enter your own AniList application ID, secret and registered redirect URI. Ensure those settings are available to the process when you run `ani-tracker get-token`. The command displays sensitive output. Keep it private and save the token as `ACCESS_TOKEN` in your local configuration.
+
+Use `ani-tracker help` to check installation. Playback uses `/tmp/mpvsocket`, so avoid concurrent tracker sessions. The fork uses `ani-tracker kill` when ending playback. Never include your configuration or authorization output in bug reports.
 
 ## FAQ
 <details>
